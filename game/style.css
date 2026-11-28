@@ -1,0 +1,60 @@
+/* Turkey Run — original hand-written styles. No external fonts or assets. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #2b1d12;
+  color: #fff8ec;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 12px;
+}
+#wrap { width: min(960px, 96vw); }
+h1 { font-size: 22px; letter-spacing: 1px; text-align: center; margin-bottom: 8px; }
+h1 span { color: #ffb347; }
+#stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #87ceeb; border-radius: 12px; overflow: hidden; border: 4px solid #5a3a1e; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+canvas { display: block; width: 100%; height: 100%; }
+#hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; gap: 14px; align-items: center;
+  padding: 8px 12px;
+  background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0));
+  font-size: 15px; font-weight: bold; text-shadow: 0 1px 3px #000;
+  pointer-events: none; flex-wrap: wrap;
+}
+#hud .stat b { color: #ffe08a; }
+#gapbar { width: 130px; height: 10px; background: rgba(255,255,255,.25); border-radius: 5px; overflow: hidden; }
+#gapfill { height: 100%; width: 60%; background: #7ddf6a; }
+#gapwrap { display: flex; align-items: center; gap: 6px; }
+#muteBtn { pointer-events: auto; margin-left: auto; background: rgba(0,0,0,.4); color: #fff; border: 1px solid #fff8; border-radius: 6px; padding: 3px 8px; cursor: pointer; font-size: 13px; }
+.overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: rgba(20, 10, 2, .62); padding: 20px; gap: 10px;
+}
+.overlay.hidden { display: none; }
+.overlay h2 { font-size: 42px; color: #ffb347; text-shadow: 0 3px 0 #7a2d00, 0 6px 18px #000; }
+.overlay h2.red { color: #ff6b5e; }
+.overlay h2.green { color: #8dff7a; }
+.overlay p { font-size: 16px; line-height: 1.5; max-width: 560px; }
+.overlay .keys { font-size: 14px; background: rgba(255,255,255,.12); border-radius: 8px; padding: 8px 14px; }
+.overlay .keys b { color: #ffe08a; }
+.bigbtn {
+  font-size: 20px; font-weight: bold; color: #4a2400;
+  background: linear-gradient(#ffd76a, #ff9d2e);
+  border: 3px solid #fff2c8; border-radius: 12px;
+  padding: 12px 34px; cursor: pointer; box-shadow: 0 4px 0 #a35a00;
+}
+.bigbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #a35a00; }
+#controls { display: flex; gap: 10px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.ctl {
+  font-size: 17px; font-weight: bold; color: #fff;
+  background: #6b4423; border: 2px solid #d9a066; border-radius: 10px;
+  padding: 10px 22px; cursor: pointer; user-select: none; touch-action: none;
+}
+.ctl:active { background: #8a5a30; }
+#hint { text-align: center; font-size: 13px; opacity: .85; margin-top: 8px; line-height: 1.5; }
+#debug { display: none; }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turkey Run — Escape Thanksgiving Dinner!</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <h1>🦃 TURKEY RUN <span>— Escape Thanksgiving Dinner!</span></h1>
+  <div id="stage">
+    <canvas id="game" width="960" height="540"></canvas>
+    <div id="hud">
+      <span class="stat">Score: <b id="hudScore">0</b></span>
+      <span class="stat">Distance: <b id="hudDist">0 m</b></span>
+      <span class="stat">Lives: <b id="hudLives">❤❤❤</b></span>
+      <span id="gapwrap"><span id="gaplabel">Farmer: 120m behind</span><span id="gapbar"><span id="gapfill"></span></span></span>
+      <button id="muteBtn" type="button">🔊 Sound</button>
+    </div>
+
+    <div id="title" class="overlay">
+      <h2>🦃 TURKEY RUN</h2>
+      <p>Thanksgiving dinner is coming — and <b>you</b> are the main course!
+      Run 1000 m across the farm, dodge the hot ovens and flying cleavers,
+      grab corn for points, and don't let the farmer catch you!</p>
+      <p class="keys"><b>↑ / Space / W</b> — Jump &nbsp;·&nbsp; <b>↓ / S</b> — Slide under cleavers<br>
+      <b>P</b> — Pause &nbsp;·&nbsp; Mouse / touch buttons work too.<br>
+      Ovens &amp; fences: <b>jump over</b>. Flying cleavers: <b>slide under</b>. Corn: <b>+10 pts</b>, dodging: <b>+5 pts</b>.<br>
+      Every hit costs a ❤ and lets the farmer close in. 3 hits — or the farmer reaching you — and you're dinner!</p>
+      <button id="startBtn" class="bigbtn" type="button">▶ START RUNNING</button>
+      <p>Goal: reach 1000 m to escape. Good luck, bird!</p>
+    </div>
+
+    <div id="caught" class="overlay hidden">
+      <h2 class="red">🍗 CAUGHT!</h2>
+      <p>The farmer got you… Thanksgiving dinner is served.</p>
+      <p>Score: <b id="finalScoreCaught">0</b> &nbsp;·&nbsp; Distance: <b id="finalDistCaught">0 m</b></p>
+      <button id="retryBtn" class="bigbtn" type="button">↻ RUN AGAIN</button>
+    </div>
+
+    <div id="escaped" class="overlay hidden">
+      <h2 class="green">🎉 YOU ESCAPED!</h2>
+      <p>You outran the farmer, dodged every oven and cleaver, and made it to freedom.
+      No turkey dinner this year!</p>
+      <p>Final score: <b id="finalScoreEscaped">0</b></p>
+      <button id="againBtn" class="bigbtn" type="button">↻ PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="controls">
+    <button id="jumpBtn" class="ctl" type="button">⬆ JUMP</button>
+    <button id="slideBtn" class="ctl" type="button">⬇ SLIDE</button>
+    <button id="pauseBtn" class="ctl" type="button">⏸ PAUSE</button>
+  </div>
+  <p id="hint">Keyboard: ↑/Space/W jump · ↓/S slide · P pause · Enter start &nbsp;|&nbsp;
+  Mouse: click the canvas to jump, or use the buttons below. &nbsp;|&nbsp;
+  Reach 1000 m to escape. Ovens and fences must be jumped; cleavers must be slid under.</p>
+  <div id="debug"></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
